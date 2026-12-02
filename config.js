@@ -456,6 +456,51 @@ window.CONFIG = {
       "srcCode": "FIBM Reserve 7"
      }
     ]
-   }
+   },
+  {
+   "type": "Extra activities",
+   "extra": true,
+   "heading": "Extra activities",
+   "intro": "Besides the scientific sessions, we're planning some extra activities.",
+   "rateText": "Rate how interested you would be in each one.",
+   "noun": "activities",
+   "suggestTitle": "Suggest another activity",
+   "suggestHint": "Have an idea for another activity? Add as many as you like with the + button.",
+   "suggestPlaceholder": "Proposed activity",
+   "topics": [
+    {
+     "id": "A1",
+     "title": "X-Break intermission",
+     "scope": "A short active break between sessions, e.g. stretching or a light energiser",
+     "track": "",
+     "src": "Scientific Committee",
+     "srcCode": "A1"
+    },
+    {
+     "id": "A2",
+     "title": "Leadership-related talk",
+     "scope": "A talk on leadership in public health by an experienced leader",
+     "track": "",
+     "src": "Scientific Committee",
+     "srcCode": "A2"
+    },
+    {
+     "id": "A3",
+     "title": "Pocket talk during lunch",
+     "scope": "A short, informal talk during the lunch break",
+     "track": "",
+     "src": "Scientific Committee",
+     "srcCode": "A3"
+    },
+    {
+     "id": "A4",
+     "title": "Treasure hunt booth",
+     "scope": "A fun treasure hunt around the exhibition booths",
+     "track": "",
+     "src": "Scientific Committee",
+     "srcCode": "A4"
+    }
+   ]
+  }
   ]
 };

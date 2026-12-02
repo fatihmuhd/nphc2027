@@ -247,8 +247,8 @@ $("sessionPages").innerHTML = SESSIONS.map((s,i) => {
   const next = i < SESSIONS.length-1 ? "Next: " + SESSIONS[i+1].type : "Review my answers";
   return `
   <section class="card page hidden" id="page-s${i}" data-i="${i}">
-    <h2>${esc(s.type)} topics</h2>
-    <p class="sub">${esc(s.intro)} Rate how much you'd like each topic in the programme.</p>
+    <h2>${esc(s.heading || s.type + " topics")}</h2>
+    <p class="sub">${esc(s.intro)} ${esc(s.rateText || "Rate how much you'd like each topic in the programme.")}</p>
     <div class="counter" id="counter-${i}"></div>
     <div class="scale-key"><span>1 = least like</span><span>5 = most like</span></div>
     ${s.topics.map(t => `
@@ -261,8 +261,8 @@ $("sessionPages").innerHTML = SESSIONS.map((s,i) => {
         </div>
       </div>`).join("")}
 
-    <h3 class="sugg-h">Suggest a ${esc(s.type.toLowerCase())} topic <span class="opt" style="font-size:14px">(optional)</span></h3>
-    <p class="sub" style="margin-bottom:10px">Is a ${esc(s.type.toLowerCase())} topic missing? Add as many as you like with the + button.</p>
+    <h3 class="sugg-h">${esc(s.suggestTitle || "Suggest a " + s.type.toLowerCase() + " topic")} <span class="opt" style="font-size:14px">(optional)</span></h3>
+    <p class="sub" style="margin-bottom:10px">${esc(s.suggestHint || "Is a " + s.type.toLowerCase() + " topic missing? Add as many as you like with the + button.")}</p>
     <div id="props-${i}"></div>
     <button type="button" class="add" data-add="${i}"><b>+</b> <span>Add a suggestion</span></button>
 
@@ -284,7 +284,7 @@ document.querySelectorAll(".likert input").forEach(r => r.addEventListener("chan
 function refreshCounters(){
   SESSIONS.forEach((s,i) => {
     const n = s.topics.filter(t => state.ratings[t.id]).length;
-    $("counter-"+i).textContent = `${n} of ${s.topics.length} ${s.type.toLowerCase()} topics rated` + (n===s.topics.length ? " ✓" : "");
+    $("counter-"+i).textContent = `${n} of ${s.topics.length} ${s.noun || s.type.toLowerCase() + " topics"} rated` + (n===s.topics.length ? " ✓" : "");
   });
 }
 document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => {
@@ -296,7 +296,7 @@ document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click"
   $("e_s"+i).textContent = "";
   if (missing.length) {
     missing.forEach(t => $("q-"+t.id).classList.add("missing"));
-    $("e_s"+i).textContent = `Please rate all topics on this page (${missing.length} left, marked in red).`;
+    $("e_s"+i).textContent = `Please rate every item on this page (${missing.length} left, marked in red).`;
     $("q-"+missing[0].id).scrollIntoView({behavior:"smooth", block:"center"});
     return;
   }
@@ -305,14 +305,14 @@ document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click"
 
 /* ---------- Suggestions (per session, + button) ---------- */
 function renderProps(i){
-  const type = SESSIONS[i].type, list = state.suggestions[type];
+  const sess = SESSIONS[i], type = sess.type, list = state.suggestions[type];
   $("props-"+i).innerHTML = list.map((p,k) => `
     <div class="proposal">
       <button type="button" class="rm" data-i="${i}" data-k="${k}">Remove</button>
-      <label>Suggestion ${k+1}: topic</label>
-      <input type="text" data-i="${i}" data-k="${k}" data-f="title" value="${esc(p.title)}" placeholder="Proposed ${esc(type.toLowerCase())} topic">
-      <label>Scope or suggested speaker <span class="opt">(optional)</span></label>
-      <textarea data-i="${i}" data-k="${k}" data-f="note" placeholder="Key subtopics, why it matters, or a speaker / agency">${esc(p.note)}</textarea>
+      <label>Suggestion ${k+1}</label>
+      <input type="text" data-i="${i}" data-k="${k}" data-f="title" value="${esc(p.title)}" placeholder="${esc(sess.suggestPlaceholder || "Proposed " + type.toLowerCase() + " topic")}">
+      <label>${sess.extra ? "Details" : "Scope or suggested speaker"} <span class="opt">(optional)</span></label>
+      <textarea data-i="${i}" data-k="${k}" data-f="note" placeholder="${sess.extra ? "What would it involve? When during the conference?" : "Key subtopics, why it matters, or a speaker / agency"}">${esc(p.note)}</textarea>
     </div>`).join("");
   $("props-"+i).querySelectorAll("[data-f]").forEach(el => el.addEventListener("input", () => { state.suggestions[type][el.dataset.k][el.dataset.f] = el.value; }));
   $("props-"+i).querySelectorAll(".rm").forEach(b => b.addEventListener("click", () => { list.splice(+b.dataset.k,1); renderProps(i); }));
@@ -334,7 +334,7 @@ function buildReview(){
   $("review").innerHTML = `
     <dl><dt>Respondent</dt><dd>${b.anonymous ? "Anonymous" : esc(b.title+" "+b.name+" · "+b.email)}</dd>
     <dt>Age group · Role · Specialty</dt><dd>${esc([b.age,b.role,b.specialty].filter(Boolean).join(" · "))}</dd></dl>` +
-    SESSIONS.map(s => `<h3>${esc(s.type)}</h3>` + s.topics.map(t => `<div class="rr"><span>${esc(t.id)} · ${esc(t.title)}</span><b>${state.ratings[t.id]}/5</b></div>`).join("") +
+    SESSIONS.map(s => `<h3>${esc(s.type)}</h3>` + s.topics.map(t => `<div class="rr"><span>${esc(t.title)}</span><b>${state.ratings[t.id]}/5</b></div>`).join("") +
       (state.suggestions[s.type].some(p=>p.title.trim()) ? `<dt style="font-size:13px;color:var(--muted);margin-top:8px">Your suggestions</dt><ul>${state.suggestions[s.type].filter(p=>p.title.trim()).map(p=>`<li>${esc(p.title)}</li>`).join("")}</ul>` : "")
     ).join("");
 }

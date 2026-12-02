@@ -129,7 +129,7 @@
       <div class="card kpi"><div class="lbl">Respondents</div><div class="val"><span id="k_voters">–</span> <small id="k_limit"></small></div><div class="meter"><span id="k_meter" style="width:0"></span></div><div class="ctx" id="k_left"></div></div>
       <div class="card kpi"><div class="lbl">New today</div><div class="val" id="k_today">–</div><div class="ctx" id="k_anon"></div></div>
       <div class="card kpi" style="cursor:pointer" onclick="document.getElementById('suggCard').scrollIntoView({behavior:'smooth'})"><div class="lbl">Suggestions</div><div class="val" id="k_props">–</div><div class="ctx">new topics proposed · view ›</div></div>
-      <div class="card kpi"><div class="lbl">Highest rated</div><div class="val" id="k_best">–</div><div class="ctx" id="k_bestT"></div></div>
+      <div class="card kpi"><div class="lbl">Highest rated topic</div><div class="val" id="k_best">–</div><div class="ctx" id="k_bestT"></div></div>
     </div>
 
     <div class="grid">
@@ -292,7 +292,8 @@ function sampleStats(){
     {session:"Symposium", title:"Tuberculosis screening among migrant workers", note:"High burden in construction and plantation sectors.", date:ago(1)},
     {session:"Symposium", title:"Road traffic injury prevention among motorcyclists", note:"Leading cause of death in young Malaysians.", date:ago(4)},
     {session:"Symposium", title:"Leptospirosis after floods", note:"Suggest speaker from state CDC unit.", date:ago(6)},
-    {session:"Symposium", title:"Writing policy briefs that get read", note:"Practical skill for public health specialists.", date:ago(2)}
+    {session:"Symposium", title:"Writing policy briefs that get read", note:"Practical skill for public health specialists.", date:ago(2)},
+    {session:"Extra activities", title:"Morning fun run around Ipoh old town", note:"Before the first session on day 2.", date:ago(1)}
   ];
   return s;
 }
@@ -308,7 +309,8 @@ function render(){
   $("k_today").textContent = "+" + fmt(s.daily[today]||0);
   $("k_anon").textContent = fmt(s.anonymousVoters||0) + " anonymous in total";
   $("k_props").textContent = fmt(s.proposals.length);
-  const best = allTopics.map(t=>({...t, ...(s.topics[t.id]||{mean:0})})).sort((a,b)=>b.mean-a.mean)[0];
+  const extraTypes = SESSIONS.filter(x=>x.extra).map(x=>x.type);
+  const best = allTopics.filter(t=>!extraTypes.includes(t.session)).map(t=>({...t, ...(s.topics[t.id]||{mean:0})})).sort((a,b)=>b.mean-a.mean)[0];
   $("k_best").textContent = best && best.mean ? best.mean.toFixed(1) : "–";
   $("k_bestT").textContent = best && best.mean ? `${best.id} · ${best.title}` : "No ratings yet";
 
