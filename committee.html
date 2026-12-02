@@ -349,7 +349,7 @@ $("srcFilter").addEventListener("change", () => renderRanking());
 function renderRanking(){
   const s = state.s, se = SESSIONS.find(x=>x.type===state.tab), sort = $("sortBy").value;
   const sf = $("srcFilter").value;
-  const rows = se.topics.filter(t => !sf || (t.src||"").startsWith(sf)).map(t => ({...t, x: s.topics[t.id] || {n:0,mean:0,top2:0,dist:[0,0,0,0,0]}}));
+  const rows = se.topics.filter(t => !sf || (t.src||"").includes(sf)).map(t => ({...t, x: s.topics[t.id] || {n:0,mean:0,top2:0,dist:[0,0,0,0,0]}}));
   const num = id => Number(id.replace(/\D/g,""));
   rows.sort(sort==="code" ? (a,b)=>num(a.id)-num(b.id) : sort==="top2" ? (a,b)=>b.x.top2-a.x.top2 : (a,b)=>b.x.mean-a.x.mean);
   $("rankList").innerHTML = rows.map(t => `<li>

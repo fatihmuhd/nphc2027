@@ -20,6 +20,8 @@ window.CONFIG = {
   // Topics: Scientific Committee proposals (13NPHC 2027 Scientific Programme Update: P1–P11, S1–S18)
   // plus the FIBM review (8 plenaries → P12–P19; 9 symposia → S19–S27; 7 reserve symposia → S28–S34).
   // "src" is shown to the committee only; respondents see one combined list.
+  // 2 Dec 2026: 7 duplicate sets merged (P13→P1, P19→P2, P15→P4, P17→P7, S3+S22→S2, S20→S5, S23→S8);
+  // earlier ratings for merged items were combined (average, rounded half up).
   sessions: [
    {
     "type": "Plenary",
@@ -27,19 +29,27 @@ window.CONFIG = {
     "topics": [
      {
       "id": "P1",
-      "title": "UHC financing: who pays and who benefits",
-      "scope": "Health financing reform, strategic purchasing, role of the private sector and insurance in getting to UHC",
+      "title": "Financing health for all: who pays, who benefits and who is left behind?",
+      "scope": "Health financing reform, strategic purchasing, private sector and insurance, prioritisation and financial protection on the road to UHC",
       "track": "Health Management",
-      "src": "Scientific Committee",
-      "srcCode": "P1"
+      "src": "Scientific Committee + FIBM review",
+      "srcCode": "P1 + FIBM P2",
+      "mergedFrom": [
+       "P1",
+       "P13"
+      ]
      },
      {
       "id": "P2",
-      "title": "Public Health Reform",
-      "scope": "",
+      "title": "Reimagining public health: reform, leadership, trust and the courage to act",
+      "scope": "Public health reform, political economy, institutional trust and leadership",
       "track": "Health Management",
-      "src": "Scientific Committee",
-      "srcCode": "P2"
+      "src": "Scientific Committee + FIBM review",
+      "srcCode": "P2 + FIBM P8",
+      "mergedFrom": [
+       "P2",
+       "P19"
+      ]
      },
      {
       "id": "P3",
@@ -51,11 +61,15 @@ window.CONFIG = {
      },
      {
       "id": "P4",
-      "title": "Public health in the age of AI and data",
-      "scope": "Integrated health records, predictive surveillance, ethics and governance of data sharing",
+      "title": "Public health in the age of AI, data and digital determinants",
+      "scope": "Integrated health records, predictive surveillance, algorithms and digital environments; ethics, governance and equity of data and AI",
       "track": "Digital Health",
-      "src": "Scientific Committee",
-      "srcCode": "P4"
+      "src": "Scientific Committee + FIBM review",
+      "srcCode": "P4 + FIBM P4",
+      "mergedFrom": [
+       "P4",
+       "P15"
+      ]
      },
      {
       "id": "P5",
@@ -75,11 +89,15 @@ window.CONFIG = {
      },
      {
       "id": "P7",
-      "title": "Resilient health systems: tackling an ageing population",
-      "scope": "Preparedness, surge capacity, financing and coordination across sectors for an ageing population",
+      "title": "Rethinking health and social care for an ageing society",
+      "scope": "Demographic transition, functional health and long-term care; preparedness, financing and coordination across sectors",
       "track": "Family Health / NCD",
-      "src": "Scientific Committee",
-      "srcCode": "P7"
+      "src": "Scientific Committee + FIBM review",
+      "srcCode": "P7 + FIBM P6",
+      "mergedFrom": [
+       "P7",
+       "P17"
+      ]
      },
      {
       "id": "P8",
@@ -122,28 +140,12 @@ window.CONFIG = {
       "srcCode": "FIBM P1"
      },
      {
-      "id": "P13",
-      "title": "Financing Health for All: Who Pays, Who Benefits and Who Is Left Behind?",
-      "scope": "Health financing, economics, prioritisation and financial protection",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM P2"
-     },
-     {
       "id": "P14",
       "title": "When Commercial Interests Shape Public Health: Where Should We Draw the Line?",
       "scope": "Commercial determinants, regulation and corporate accountability",
       "track": "",
       "src": "FIBM review",
       "srcCode": "FIBM P3"
-     },
-     {
-      "id": "P15",
-      "title": "The Digital Determinants of Health: Who Shapes Our Health in an Algorithmic World?",
-      "scope": "AI, digital environments, governance and equity",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM P4"
      },
      {
       "id": "P16",
@@ -154,28 +156,12 @@ window.CONFIG = {
       "srcCode": "FIBM P5"
      },
      {
-      "id": "P17",
-      "title": "Beyond Longer Lives: Rethinking Health and Social Care for an Ageing Society",
-      "scope": "Demographic transition, functional health and long-term care",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM P6"
-     },
-     {
       "id": "P18",
       "title": "A Warming World, Unequal Consequences: Climate Justice and Public Health Action",
       "scope": "Climate adaptation, planetary health and equity",
       "track": "",
       "src": "FIBM review",
       "srcCode": "FIBM P7"
-     },
-     {
-      "id": "P19",
-      "title": "Reimagining Public Health: Leadership, Trust and the Courage to Act",
-      "scope": "Public health reform, political economy, institutional trust and leadership",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM P8"
      }
     ]
    },
@@ -193,19 +179,16 @@ window.CONFIG = {
      },
      {
       "id": "S2",
-      "title": "One Health: humans and animals and environment as one system",
-      "scope": "Zoonoses, antimicrobial resistance (AMR), climate and health",
+      "title": "One Health: humans, animals and environment as one system",
+      "scope": "Zoonoses and AMR; integrated surveillance of potential new diseases; predicting and preventing the next pandemic; climate and health",
       "track": "CDC/Environment",
-      "src": "Scientific Committee",
-      "srcCode": "S2"
-     },
-     {
-      "id": "S3",
-      "title": "One Health: humans and animals and environment as one system",
-      "scope": "Surveillance of potential new diseases - predicting the next pandemic",
-      "track": "CDC/Environment",
-      "src": "Scientific Committee",
-      "srcCode": "S3"
+      "src": "Scientific Committee + FIBM review",
+      "srcCode": "S2 + S3 + FIBM S4",
+      "mergedFrom": [
+       "S2",
+       "S3",
+       "S22"
+      ]
      },
      {
       "id": "S4",
@@ -217,11 +200,15 @@ window.CONFIG = {
      },
      {
       "id": "S5",
-      "title": "Cross-border and migrant health",
-      "scope": "Foreign workers, undocumented populations, ASEAN collaboration on disease surveillance",
+      "title": "Health beyond citizenship: cross-border and migrant health",
+      "scope": "Foreign workers and undocumented populations; migrant health financing; ASEAN cross-border surveillance; inclusive service delivery",
       "track": "Health Management",
-      "src": "Scientific Committee",
-      "srcCode": "S5"
+      "src": "Scientific Committee + FIBM review",
+      "srcCode": "S5 + FIBM S2",
+      "mergedFrom": [
+       "S5",
+       "S20"
+      ]
      },
      {
       "id": "S6",
@@ -241,11 +228,15 @@ window.CONFIG = {
      },
      {
       "id": "S8",
-      "title": "Healthy ageing",
-      "scope": "Long-term care, community-based elderly care, links between health and social welfare",
+      "title": "Ageing in place: from healthy ageing to integrated care",
+      "scope": "Long-term and community-based elderly care; frailty and functional ability; integrated health and social care; caregiver support",
       "track": "Family Health",
-      "src": "Scientific Committee",
-      "srcCode": "S8"
+      "src": "Scientific Committee + FIBM review",
+      "srcCode": "S8 + FIBM S5",
+      "mergedFrom": [
+       "S8",
+       "S23"
+      ]
      },
      {
       "id": "S9",
@@ -336,36 +327,12 @@ window.CONFIG = {
       "srcCode": "FIBM S1"
      },
      {
-      "id": "S20",
-      "title": "Health Beyond Citizenship",
-      "scope": "Migrant health and financing; cross-border surveillance; inclusive service delivery",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM S2"
-     },
-     {
       "id": "S21",
       "title": "Beyond Disease Silos: Integrating NCDs and Mental Health",
       "scope": "Shared determinants; integrated primary care; community-based interventions",
       "track": "",
       "src": "FIBM review",
       "srcCode": "FIBM S3"
-     },
-     {
-      "id": "S22",
-      "title": "Making One Health Work",
-      "scope": "AMR; emerging zoonoses; integrated surveillance and pandemic prevention",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM S4"
-     },
-     {
-      "id": "S23",
-      "title": "Ageing in Place: From Healthy Ageing to Integrated Care",
-      "scope": "Frailty and functional ability; integrated health and social care; caregiver support",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM S5"
      },
      {
       "id": "S24",
@@ -457,50 +424,50 @@ window.CONFIG = {
      }
     ]
    },
-  {
-   "type": "Extra activities",
-   "extra": true,
-   "heading": "Extra activities",
-   "intro": "Besides the scientific sessions, we're planning some extra activities.",
-   "rateText": "Rate how interested you would be in each one.",
-   "noun": "activities",
-   "suggestTitle": "Suggest another activity",
-   "suggestHint": "Have an idea for another activity? Add as many as you like with the + button.",
-   "suggestPlaceholder": "Proposed activity",
-   "topics": [
-    {
-     "id": "A1",
-     "title": "X-Break intermission",
-     "scope": "A short active break between sessions, e.g. stretching or a light energiser",
-     "track": "",
-     "src": "Scientific Committee",
-     "srcCode": "A1"
-    },
-    {
-     "id": "A2",
-     "title": "Leadership-related talk",
-     "scope": "A talk on leadership in public health by an experienced leader",
-     "track": "",
-     "src": "Scientific Committee",
-     "srcCode": "A2"
-    },
-    {
-     "id": "A3",
-     "title": "Pocket talk during lunch",
-     "scope": "A short, informal talk during the lunch break",
-     "track": "",
-     "src": "Scientific Committee",
-     "srcCode": "A3"
-    },
-    {
-     "id": "A4",
-     "title": "Treasure hunt booth",
-     "scope": "A fun treasure hunt around the exhibition booths",
-     "track": "",
-     "src": "Scientific Committee",
-     "srcCode": "A4"
-    }
-   ]
-  }
+   {
+    "type": "Extra activities",
+    "extra": true,
+    "heading": "Extra activities",
+    "intro": "Besides the scientific sessions, we're planning some extra activities.",
+    "rateText": "Rate how interested you would be in each one.",
+    "noun": "activities",
+    "suggestTitle": "Suggest another activity",
+    "suggestHint": "Have an idea for another activity? Add as many as you like with the + button.",
+    "suggestPlaceholder": "Proposed activity",
+    "topics": [
+     {
+      "id": "A1",
+      "title": "X-Break intermission",
+      "scope": "A short active break between sessions, e.g. stretching or a light energiser",
+      "track": "",
+      "src": "Scientific Committee",
+      "srcCode": "A1"
+     },
+     {
+      "id": "A2",
+      "title": "Leadership-related talk",
+      "scope": "A talk on leadership in public health by an experienced leader",
+      "track": "",
+      "src": "Scientific Committee",
+      "srcCode": "A2"
+     },
+     {
+      "id": "A3",
+      "title": "Pocket talk during lunch",
+      "scope": "A short, informal talk during the lunch break",
+      "track": "",
+      "src": "Scientific Committee",
+      "srcCode": "A3"
+     },
+     {
+      "id": "A4",
+      "title": "Treasure hunt booth",
+      "scope": "A fun treasure hunt around the exhibition booths",
+      "track": "",
+      "src": "Scientific Committee",
+      "srcCode": "A4"
+     }
+    ]
+   }
   ]
 };
