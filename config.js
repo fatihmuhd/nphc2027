@@ -11,6 +11,7 @@ window.CONFIG = {
   websiteUrl: "https://www.pppkam.org.my",
   maxVoters: 150,                 // voting closes after this many voters (enforced by the Worker's VOTE_LIMIT)
   maxSuggestionsPerSession: 5,
+  topicCategories: ["Health Policy, Financing & Systems", "Epidemiology, Disease Control & Health Security", "Planetary & Environmental Health", "Interagency & Healthy Settings", "Digital Health, AI & Data", "Humanities: Ageing, Mental Health & Inclusion"],
   endpoint: "https://nphc2027-vote.alfatihpahrol.workers.dev",
   likert: ["Least like","Not keen","Neutral","Like","Most like"],
   roles: ["Public Health Physician / Specialist","Clinical Specialist / Consultant","Medical Officer","Trainee (Master / DrPH / Specialist programme)","Academic / Researcher","Programme Manager / Policy Maker","Other health professional"],
@@ -22,6 +23,8 @@ window.CONFIG = {
   // "src" is shown to the committee only; respondents see one combined list.
   // 2 Dec 2026: 7 duplicate sets merged (P13→P1, P19→P2, P15→P4, P17→P7, S3+S22→S2, S20→S5, S23→S8);
   // earlier ratings for merged items were combined (average, rounded half up).
+  // 2 Dec 2026 (committee comments): 6 categories added; P6 split (genetic surveillance P6 + disasters P20);
+  // merged P9+P18→P8 (planetary health), S26+S28→S12 (digital/AI/data), S27→S18, S34→S7, S11→S10.
   sessions: [
    {
     "type": "Plenary",
@@ -37,7 +40,8 @@ window.CONFIG = {
       "mergedFrom": [
        "P1",
        "P13"
-      ]
+      ],
+      "cat": "Health Policy, Financing & Systems"
      },
      {
       "id": "P2",
@@ -49,7 +53,76 @@ window.CONFIG = {
       "mergedFrom": [
        "P2",
        "P19"
-      ]
+      ],
+      "cat": "Health Policy, Financing & Systems"
+     },
+     {
+      "id": "P5",
+      "title": "Resilient health systems: growing population and resources",
+      "scope": "Preparedness, surge capacity and coordination across sectors for a growing population with limited resources",
+      "track": "Environment / NCD",
+      "src": "Scientific Committee",
+      "srcCode": "P5",
+      "cat": "Health Policy, Financing & Systems"
+     },
+     {
+      "id": "P12",
+      "title": "Beyond Equal Access: Addressing the Structural Determinants of Health Equity",
+      "scope": "Structural inequities, social justice and equitable resource allocation",
+      "track": "",
+      "src": "FIBM review",
+      "srcCode": "FIBM P1",
+      "cat": "Health Policy, Financing & Systems"
+     },
+     {
+      "id": "P14",
+      "title": "When Commercial Interests Shape Public Health: Where Should We Draw the Line?",
+      "scope": "Commercial determinants, regulation and corporate accountability",
+      "track": "",
+      "src": "FIBM review",
+      "srcCode": "FIBM P3",
+      "cat": "Health Policy, Financing & Systems"
+     },
+     {
+      "id": "P16",
+      "title": "Beyond Access: Measuring What Really Matters in Universal Health Coverage",
+      "scope": "Quality, effective coverage and health system accountability",
+      "track": "",
+      "src": "FIBM review",
+      "srcCode": "FIBM P5",
+      "cat": "Health Policy, Financing & Systems"
+     },
+     {
+      "id": "P6",
+      "title": "Genetic surveillance to prevent the next pandemic",
+      "scope": "Genomic and pathogen surveillance, early warning and preparedness for the next pandemic",
+      "track": "Environment / CDC",
+      "src": "Scientific Committee",
+      "srcCode": "P6 (split)",
+      "cat": "Epidemiology, Disease Control & Health Security"
+     },
+     {
+      "id": "P20",
+      "title": "Resilient health systems: disasters and emergencies",
+      "scope": "Preparedness, surge capacity and coordination across sectors for floods and other disasters",
+      "track": "",
+      "src": "Scientific Committee",
+      "srcCode": "P6 (split)",
+      "cat": "Epidemiology, Disease Control & Health Security"
+     },
+     {
+      "id": "P8",
+      "title": "Planetary health: climate change, extreme weather and health",
+      "scope": "Climate trends and health impacts (heat, floods, haze, vector-borne disease); IPCC evidence and adaptation priorities; climate justice and equity",
+      "track": "Environment / CDC",
+      "src": "Scientific Committee + FIBM review",
+      "srcCode": "P8 + P9 + FIBM P7",
+      "mergedFrom": [
+       "P8",
+       "P9",
+       "P18"
+      ],
+      "cat": "Planetary & Environmental Health"
      },
      {
       "id": "P3",
@@ -57,7 +130,8 @@ window.CONFIG = {
       "scope": "Local councils, urban planning, transport and housing as drivers of health",
       "track": "Health Management",
       "src": "Scientific Committee",
-      "srcCode": "P3"
+      "srcCode": "P3",
+      "cat": "Interagency & Healthy Settings"
      },
      {
       "id": "P4",
@@ -69,23 +143,8 @@ window.CONFIG = {
       "mergedFrom": [
        "P4",
        "P15"
-      ]
-     },
-     {
-      "id": "P5",
-      "title": "Resilient health systems: growing population and resources",
-      "scope": "Preparedness, surge capacity and coordination across sectors for a growing population with limited resources",
-      "track": "Environment / NCD",
-      "src": "Scientific Committee",
-      "srcCode": "P5"
-     },
-     {
-      "id": "P6",
-      "title": "Resilient health systems: disasters, pandemics and genetic surveillance",
-      "scope": "Preparedness, surge capacity and coordination across sectors for disasters and pandemics; genetic surveillance",
-      "track": "Environment / CDC",
-      "src": "Scientific Committee",
-      "srcCode": "P6"
+      ],
+      "cat": "Digital Health, AI & Data"
      },
      {
       "id": "P7",
@@ -97,23 +156,8 @@ window.CONFIG = {
       "mergedFrom": [
        "P7",
        "P17"
-      ]
-     },
-     {
-      "id": "P8",
-      "title": "Climate change trends and health impacts",
-      "scope": "Heatwaves, floods, haze, vector-borne disease, climate resilience of clinics, re-emergence of prehistoric diseases and potential new disease due to evolution",
-      "track": "Environment / CDC",
-      "src": "Scientific Committee",
-      "srcCode": "P8"
-     },
-     {
-      "id": "P9",
-      "title": "Extreme weather, climate change and health risk: IPCC report",
-      "scope": "Translating IPCC evidence on climate change and extreme weather into health risks and adaptation priorities for Malaysia.",
-      "track": "Environment",
-      "src": "Scientific Committee",
-      "srcCode": "P9"
+      ],
+      "cat": "Humanities: Ageing, Mental Health & Inclusion"
      },
      {
       "id": "P10",
@@ -121,7 +165,8 @@ window.CONFIG = {
       "scope": "",
       "track": "Occupational Health",
       "src": "Scientific Committee",
-      "srcCode": "P10"
+      "srcCode": "P10",
+      "cat": "Humanities: Ageing, Mental Health & Inclusion"
      },
      {
       "id": "P11",
@@ -129,39 +174,8 @@ window.CONFIG = {
       "scope": "Cyberbullying, scams and online misinformation",
       "track": "Digital Health",
       "src": "Scientific Committee",
-      "srcCode": "P11"
-     },
-     {
-      "id": "P12",
-      "title": "Beyond Equal Access: Addressing the Structural Determinants of Health Equity",
-      "scope": "Structural inequities, social justice and equitable resource allocation",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM P1"
-     },
-     {
-      "id": "P14",
-      "title": "When Commercial Interests Shape Public Health: Where Should We Draw the Line?",
-      "scope": "Commercial determinants, regulation and corporate accountability",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM P3"
-     },
-     {
-      "id": "P16",
-      "title": "Beyond Access: Measuring What Really Matters in Universal Health Coverage",
-      "scope": "Quality, effective coverage and health system accountability",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM P5"
-     },
-     {
-      "id": "P18",
-      "title": "A Warming World, Unequal Consequences: Climate Justice and Public Health Action",
-      "scope": "Climate adaptation, planetary health and equity",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM P7"
+      "srcCode": "P11",
+      "cat": "Humanities: Ageing, Mental Health & Inclusion"
      }
     ]
    },
@@ -170,12 +184,31 @@ window.CONFIG = {
     "intro": "Panel sessions with several speakers on a focused theme.",
     "topics": [
      {
-      "id": "S1",
-      "title": "Cities getting to zero",
-      "scope": "Fast-Track Cities, ending HIV/TB/hepatitis C, partnering with NGOs and community-led services",
-      "track": "CDC",
+      "id": "S4",
+      "title": "Public–private partnerships in primary and public care",
+      "scope": "Shared care for NCDs, outsourcing screening",
+      "track": "Health Management",
       "src": "Scientific Committee",
-      "srcCode": "S1"
+      "srcCode": "S4",
+      "cat": "Health Policy, Financing & Systems"
+     },
+     {
+      "id": "S30",
+      "title": "Breaking Professional Boundaries: Redesigning the Health Workforce",
+      "scope": "Health workforce sustainability; task sharing and workforce innovation",
+      "track": "",
+      "src": "FIBM review (reserve)",
+      "srcCode": "FIBM Reserve 3",
+      "cat": "Health Policy, Financing & Systems"
+     },
+     {
+      "id": "S32",
+      "title": "Why Good Evidence Fails to Become Good Policy",
+      "scope": "Implementation science",
+      "track": "",
+      "src": "FIBM review (reserve)",
+      "srcCode": "FIBM Reserve 5",
+      "cat": "Health Policy, Financing & Systems"
      },
      {
       "id": "S2",
@@ -188,15 +221,143 @@ window.CONFIG = {
        "S2",
        "S3",
        "S22"
-      ]
+      ],
+      "cat": "Epidemiology, Disease Control & Health Security"
      },
      {
-      "id": "S4",
-      "title": "Public–private partnerships in primary and public care",
-      "scope": "Shared care for NCDs, outsourcing screening",
+      "id": "S9",
+      "title": "NCDs beyond the clinic",
+      "scope": "Tax on sugar-sweetened drinks, tobacco and vape regulation, workplace and school programmes",
+      "track": "NCD",
+      "src": "Scientific Committee",
+      "srcCode": "S9",
+      "cat": "Epidemiology, Disease Control & Health Security"
+     },
+     {
+      "id": "S13",
+      "title": "Sharing Experience : Rabies Outbreak in Kedah",
+      "scope": "Lessons from the Kedah rabies outbreak response: One Health coordination, cross-border control, PEP management and community engagement.",
+      "track": "CDC",
+      "src": "Scientific Committee",
+      "srcCode": "S13",
+      "cat": "Epidemiology, Disease Control & Health Security"
+     },
+     {
+      "id": "S14",
+      "title": "Behavioural Insights in Community Preparedness in Handling Natural Disaster",
+      "scope": "Applying behavioural science to improve community risk perception, early warning response, evacuation and protection of vulnerable groups in natural disasters, through inter-agency and community partnerships",
+      "track": "NCD/Environment",
+      "src": "Scientific Committee",
+      "srcCode": "S14",
+      "cat": "Epidemiology, Disease Control & Health Security"
+     },
+     {
+      "id": "S21",
+      "title": "Beyond Disease Silos: Integrating NCDs and Mental Health",
+      "scope": "Shared determinants; integrated primary care; community-based interventions",
+      "track": "",
+      "src": "FIBM review",
+      "srcCode": "FIBM S3",
+      "cat": "Epidemiology, Disease Control & Health Security"
+     },
+     {
+      "id": "S29",
+      "title": "Can We Medicate Our Way Out of the Obesity Epidemic?",
+      "scope": "Obesity and new pharmacological interventions",
+      "track": "",
+      "src": "FIBM review (reserve)",
+      "srcCode": "FIBM Reserve 2",
+      "cat": "Epidemiology, Disease Control & Health Security"
+     },
+     {
+      "id": "S33",
+      "title": "From Screening to Elimination: Closing the Gaps in the Continuum of Care",
+      "scope": "Prevention and disease elimination",
+      "track": "",
+      "src": "FIBM review (reserve)",
+      "srcCode": "FIBM Reserve 6",
+      "cat": "Epidemiology, Disease Control & Health Security"
+     },
+     {
+      "id": "S15",
+      "title": "Food Safety Vs Climate Change",
+      "scope": "Climate change effects on foodborne disease risk in stored crops under heat and humidity; changing pesticide and veterinary drug use; food security vs food safety trade-offs; strengthening surveillance, early warning and inter-agency food safety systems (KKM, DOA, DVS, DOF, industry)",
+      "track": "Environment",
+      "src": "Scientific Committee",
+      "srcCode": "S15",
+      "cat": "Planetary & Environmental Health"
+     },
+     {
+      "id": "S16",
+      "title": "Food Safety and Health",
+      "scope": "Health promotion vs regulation vs choice for food - taking responsibility for health",
+      "track": "NCD",
+      "src": "Scientific Committee",
+      "srcCode": "S16",
+      "cat": "Planetary & Environmental Health"
+     },
+     {
+      "id": "S17",
+      "title": "Carbon Neutral City and Its Impact on Environment",
+      "scope": "Concept and targets of carbon-neutral or low-carbon cities; urban strategies; co-benefits for health; role of local councils, industry and communities; Malaysian low-carbon city initiatives and lessons for Perak",
+      "track": "Environment",
+      "src": "Scientific Committee",
+      "srcCode": "S17",
+      "cat": "Planetary & Environmental Health"
+     },
+     {
+      "id": "S18",
+      "title": "Climate-resilient communities: protecting the most vulnerable",
+      "scope": "Why climate change hits marginalised groups hardest; heat and occupational health; climate-resilient facilities and disaster preparedness; food and water security",
+      "track": "Family Health",
+      "src": "Scientific Committee + FIBM review",
+      "srcCode": "S18 + FIBM S9",
+      "mergedFrom": [
+       "S18",
+       "S27"
+      ],
+      "cat": "Planetary & Environmental Health"
+     },
+     {
+      "id": "S1",
+      "title": "Cities getting to zero",
+      "scope": "Fast-Track Cities, ending HIV/TB/hepatitis C, partnering with NGOs and community-led services",
+      "track": "CDC",
+      "src": "Scientific Committee",
+      "srcCode": "S1",
+      "cat": "Interagency & Healthy Settings"
+     },
+     {
+      "id": "S6",
+      "title": "Health For All",
+      "scope": "Health governance across all governmental and non-governmental sectors - taking ownership",
       "track": "Health Management",
       "src": "Scientific Committee",
-      "srcCode": "S4"
+      "srcCode": "S6",
+      "cat": "Interagency & Healthy Settings"
+     },
+     {
+      "id": "S25",
+      "title": "Healthy Cities by Design, Not by Chance",
+      "scope": "Urban planning and active mobility; healthy food environments; local government and health governance",
+      "track": "",
+      "src": "FIBM review",
+      "srcCode": "FIBM S7",
+      "cat": "Interagency & Healthy Settings"
+     },
+     {
+      "id": "S12",
+      "title": "Digital health, AI and data: from pilots to inclusive systems",
+      "scope": "Telemedicine, virtual clinics and health apps; interoperability and responsible AI; data equity and invisible populations; the digital divide",
+      "track": "Family Health",
+      "src": "Scientific Committee + FIBM review",
+      "srcCode": "S12 + FIBM S8 + FIBM Reserve 1",
+      "mergedFrom": [
+       "S12",
+       "S26",
+       "S28"
+      ],
+      "cat": "Digital Health, AI & Data"
      },
      {
       "id": "S5",
@@ -208,23 +369,21 @@ window.CONFIG = {
       "mergedFrom": [
        "S5",
        "S20"
-      ]
-     },
-     {
-      "id": "S6",
-      "title": "Health For All",
-      "scope": "Health governance across all governmental and non-governmental sectors - taking ownership",
-      "track": "Health Management",
-      "src": "Scientific Committee",
-      "srcCode": "S6"
+      ],
+      "cat": "Humanities: Ageing, Mental Health & Inclusion"
      },
      {
       "id": "S7",
-      "title": "Leaving no one behind/Inclusivity",
-      "scope": "Orang Asli, rural and interior communities, people with disabilities (OKU), the urban poor; Batang Padang and Perak interior as local case studies",
+      "title": "Leaving no one behind: Orang Asli, indigenous and marginalised communities",
+      "scope": "Orang Asli, rural and interior communities, people with disabilities (OKU) and the urban poor; indigenous communities as partners in health, not just recipients of outreach",
       "track": "Family Health",
-      "src": "Scientific Committee",
-      "srcCode": "S7"
+      "src": "Scientific Committee + FIBM review",
+      "srcCode": "S7 + FIBM Reserve 7",
+      "mergedFrom": [
+       "S7",
+       "S34"
+      ],
+      "cat": "Humanities: Ageing, Mental Health & Inclusion"
      },
      {
       "id": "S8",
@@ -236,87 +395,21 @@ window.CONFIG = {
       "mergedFrom": [
        "S8",
        "S23"
-      ]
-     },
-     {
-      "id": "S9",
-      "title": "NCDs beyond the clinic",
-      "scope": "Tax on sugar-sweetened drinks, tobacco and vape regulation, workplace and school programmes",
-      "track": "NCD",
-      "src": "Scientific Committee",
-      "srcCode": "S9"
+      ],
+      "cat": "Humanities: Ageing, Mental Health & Inclusion"
      },
      {
       "id": "S10",
-      "title": "Mental health across settings",
-      "scope": "Schools, workplaces, community and digital platforms",
+      "title": "Mental health: from root causes to prevention across settings",
+      "scope": "Root causes and prevention vs mitigation; mental health in schools, workplaces, communities and digital platforms",
       "track": "NCD",
       "src": "Scientific Committee",
-      "srcCode": "S10"
-     },
-     {
-      "id": "S11",
-      "title": "Mental Health - mitigation or prevention",
-      "scope": "Root causes of mental health - heading in the right direction?",
-      "track": "NCD",
-      "src": "Scientific Committee",
-      "srcCode": "S11"
-     },
-     {
-      "id": "S12",
-      "title": "Digital health and telemedicine in primary care",
-      "scope": "Virtual clinics, mobile outreach, health apps, the digital divide",
-      "track": "Family Health",
-      "src": "Scientific Committee",
-      "srcCode": "S12"
-     },
-     {
-      "id": "S13",
-      "title": "Sharing Experience : Rabies Outbreak in Kedah",
-      "scope": "Lessons from the Kedah rabies outbreak response: One Health coordination, cross-border control, PEP management and community engagement.",
-      "track": "CDC",
-      "src": "Scientific Committee",
-      "srcCode": "S13"
-     },
-     {
-      "id": "S14",
-      "title": "Behavioural Insights in Community Preparedness in Handling Natural Disaster",
-      "scope": "Applying behavioural science to improve community risk perception, early warning response, evacuation and protection of vulnerable groups in natural disasters, through inter-agency and community partnerships",
-      "track": "NCD/Environment",
-      "src": "Scientific Committee",
-      "srcCode": "S14"
-     },
-     {
-      "id": "S15",
-      "title": "Food Safety Vs Climate Change",
-      "scope": "Climate change effects on foodborne disease risk in stored crops under heat and humidity; changing pesticide and veterinary drug use; food security vs food safety trade-offs; strengthening surveillance, early warning and inter-agency food safety systems (KKM, DOA, DVS, DOF, industry)",
-      "track": "Environment",
-      "src": "Scientific Committee",
-      "srcCode": "S15"
-     },
-     {
-      "id": "S16",
-      "title": "Food Safety and Health",
-      "scope": "Health promotion vs regulation vs choice for food - taking responsibility for health",
-      "track": "NCD",
-      "src": "Scientific Committee",
-      "srcCode": "S16"
-     },
-     {
-      "id": "S17",
-      "title": "Carbon Neutral City and Its Impact on Environment",
-      "scope": "Concept and targets of carbon-neutral or low-carbon cities; urban strategies; co-benefits for health; role of local councils, industry and communities; Malaysian low-carbon city initiatives and lessons for Perak",
-      "track": "Environment",
-      "src": "Scientific Committee",
-      "srcCode": "S17"
-     },
-     {
-      "id": "S18",
-      "title": "Disproportionate Effects of Climate Change on Marginalised Community",
-      "scope": "Why climate change hits marginalised groups hardest; health impacts (heat stress, floods, food and water insecurity, displacement); barriers to adaptation and access to care; climate justice and inclusive, community-led adaptation",
-      "track": "Family Health",
-      "src": "Scientific Committee",
-      "srcCode": "S18"
+      "srcCode": "S10 + S11",
+      "mergedFrom": [
+       "S10",
+       "S11"
+      ],
+      "cat": "Humanities: Ageing, Mental Health & Inclusion"
      },
      {
       "id": "S19",
@@ -324,15 +417,8 @@ window.CONFIG = {
       "scope": "Men's health policy; masculinity and health-seeking behaviour; male-responsive preventive services",
       "track": "",
       "src": "FIBM review",
-      "srcCode": "FIBM S1"
-     },
-     {
-      "id": "S21",
-      "title": "Beyond Disease Silos: Integrating NCDs and Mental Health",
-      "scope": "Shared determinants; integrated primary care; community-based interventions",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM S3"
+      "srcCode": "FIBM S1",
+      "cat": "Humanities: Ageing, Mental Health & Inclusion"
      },
      {
       "id": "S24",
@@ -340,55 +426,8 @@ window.CONFIG = {
       "scope": "Digital harms and evidence; adolescent mental health; platform governance and regulation",
       "track": "",
       "src": "FIBM review",
-      "srcCode": "FIBM S6"
-     },
-     {
-      "id": "S25",
-      "title": "Healthy Cities by Design, Not by Chance",
-      "scope": "Urban planning and active mobility; healthy food environments; local government and health governance",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM S7"
-     },
-     {
-      "id": "S26",
-      "title": "Digital Transformation Beyond the Pilot Project",
-      "scope": "Interoperability and continuity of care; responsible AI applications; implementation and digital inclusion",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM S8"
-     },
-     {
-      "id": "S27",
-      "title": "Building Climate-Resilient Communities and Health Systems",
-      "scope": "Heat and occupational health; climate-resilient facilities and disaster preparedness; food and water security",
-      "track": "",
-      "src": "FIBM review",
-      "srcCode": "FIBM S9"
-     },
-     {
-      "id": "S28",
-      "title": "Who Counts? Who Is Counted? Who Is Missing from Our Data?",
-      "scope": "Data equity and invisible populations",
-      "track": "",
-      "src": "FIBM review (reserve)",
-      "srcCode": "FIBM Reserve 1"
-     },
-     {
-      "id": "S29",
-      "title": "Can We Medicate Our Way Out of the Obesity Epidemic?",
-      "scope": "Obesity and new pharmacological interventions",
-      "track": "",
-      "src": "FIBM review (reserve)",
-      "srcCode": "FIBM Reserve 2"
-     },
-     {
-      "id": "S30",
-      "title": "Breaking Professional Boundaries: Redesigning the Health Workforce",
-      "scope": "Health workforce sustainability; task sharing and workforce innovation",
-      "track": "",
-      "src": "FIBM review (reserve)",
-      "srcCode": "FIBM Reserve 3"
+      "srcCode": "FIBM S6",
+      "cat": "Humanities: Ageing, Mental Health & Inclusion"
      },
      {
       "id": "S31",
@@ -396,31 +435,8 @@ window.CONFIG = {
       "scope": "Women's health beyond reproduction",
       "track": "",
       "src": "FIBM review (reserve)",
-      "srcCode": "FIBM Reserve 4"
-     },
-     {
-      "id": "S32",
-      "title": "Why Good Evidence Fails to Become Good Policy",
-      "scope": "Implementation science",
-      "track": "",
-      "src": "FIBM review (reserve)",
-      "srcCode": "FIBM Reserve 5"
-     },
-     {
-      "id": "S33",
-      "title": "From Screening to Elimination: Closing the Gaps in the Continuum of Care",
-      "scope": "Prevention and disease elimination",
-      "track": "",
-      "src": "FIBM review (reserve)",
-      "srcCode": "FIBM Reserve 6"
-     },
-     {
-      "id": "S34",
-      "title": "Beyond Outreach: Indigenous Communities as Partners in Health",
-      "scope": "Indigenous health",
-      "track": "",
-      "src": "FIBM review (reserve)",
-      "srcCode": "FIBM Reserve 7"
+      "srcCode": "FIBM Reserve 4",
+      "cat": "Humanities: Ageing, Mental Health & Inclusion"
      }
     ]
    },
