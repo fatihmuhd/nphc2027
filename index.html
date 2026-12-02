@@ -55,6 +55,9 @@
   .q .tag{border:1px solid var(--line);border-radius:10px;padding:0 7px}
   .q .t{font-weight:600;font-size:15.5px;line-height:1.35}
   .q .d{font-size:13.5px;color:var(--muted);margin-top:3px}
+  .talks-l{font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+  .talks{margin:3px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink);opacity:.85}
+  .talks li{margin:1px 0}
   .likert{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
   .likert label{margin:0;position:relative}
   .likert input{position:absolute;opacity:0;inset:0;cursor:pointer}
@@ -261,7 +264,7 @@ $("sessionPages").innerHTML = SESSIONS.map((s,i) => {
       <div class="q" id="q-${t.id}" role="radiogroup" aria-labelledby="qt-${t.id}">
         <div class="meta"><span class="code">${esc(t.id)}</span></div>
         <div class="t" id="qt-${t.id}">${esc(t.title)}</div>
-        ${t.scope?`<div class="d">${esc(t.scope)}</div>`:""}
+        ${t.talks ? `<div class="talks-l">Talks in this symposium:</div><ul class="talks">${t.talks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : t.scope ? `<div class="d">${esc(t.scope)}</div>` : ""}
         <div class="likert">
           ${[1,2,3,4,5].map(v => `<label><input type="radio" name="r-${t.id}" value="${v}" aria-label="${v} – ${esc(CONFIG.likert[v-1])}"><span>${v}${v===1?"<small>Least</small>":v===5?"<small>Most</small>":""}</span></label>`).join("")}
         </div>

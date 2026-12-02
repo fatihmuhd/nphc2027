@@ -370,7 +370,7 @@ function renderRanking(){
   $("rankList").innerHTML = rows.map(t => `<li>
     <div class="top"><span class="code">${esc(t.id)}</span><span class="ti">${esc(t.title)}</span>
       <span class="sc"><b>${t.x.n ? t.x.mean.toFixed(2) : "–"}</b><div>${t.x.n ? Math.round(t.x.top2*100)+"% rated 4–5" : "no ratings"}</div></span></div>
-    <div class="scope">${t.cat ? `<b style="color:var(--ink);font-weight:600">${esc(t.cat)}</b><br>` : ""}${esc(t.scope||"")}<div class="src">${esc(t.src||"")}${t.srcCode && t.srcCode!==t.id ? " · " + esc(t.srcCode) : ""}</div></div>
+    <div class="scope">${t.cat ? `<b style="color:var(--ink);font-weight:600">${esc(t.cat)}</b><br>` : ""}${t.talks ? "Talks: " + t.talks.map(esc).join(" · ") : esc(t.scope||"")}<div class="src">${esc(t.src||"")}${t.srcCode && t.srcCode!==t.id ? " · " + esc(t.srcCode) : ""}</div></div>
     <div class="stack" title="${t.x.dist.map((c,i)=>`${i+1}: ${c}`).join(" · ")} (n=${t.x.n})">
       ${t.x.n ? t.x.dist.map((c,i)=> c ? `<div style="flex:${c};background:${LIK[i]}" title="${i+1} – ${esc(CONFIG.likert[i])}: ${c} (${pct(c,t.x.n)})"></div>` : "").join("") : `<div class="empty"></div>`}
     </div></li>`).join("");
